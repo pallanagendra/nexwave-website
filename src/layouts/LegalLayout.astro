@@ -1,7 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-interface Props { title: string; description: string; updated: string }
-const { title, description, updated } = Astro.props;
+/** Used as the layout of Markdown pages (privacy.md, terms.md): values come from their frontmatter. */
+interface Props { frontmatter: { title: string; description: string; updated: string } }
+const { title, description, updated } = Astro.props.frontmatter;
 ---
 <BaseLayout title={title} description={description}>
   <article class="container-page max-w-3xl py-16 sm:py-24">
