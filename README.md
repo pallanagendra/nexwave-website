@@ -11,6 +11,13 @@ Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.c
 | `dev` | Day-to-day work. Default branch. | Preview: `https://dev.<project>.pages.dev` |
 | `prod` | Live site. Protected; changes only via pull request from `dev`. | `https://nexwavesolutions.net` |
 
+## Deploys (Cloudflare Pages)
+
+- Project: `nexwave-website`. Build command `npm run build`, output `dist`, Node 22 (from `.nvmrc`).
+- Production branch: `prod`. Every push to `prod` deploys to the live site.
+- Every push to `dev` deploys a preview at `https://dev.nexwave-website.pages.dev`.
+- Environment variable: `PUBLIC_WEB3FORMS_KEY` (contact form).
+
 ## Run it locally
 
 Requires Node.js 22 or newer.
