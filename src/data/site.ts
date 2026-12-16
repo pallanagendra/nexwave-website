@@ -5,7 +5,7 @@ export const site = {
   url: 'https://nexwavesolutions.net',
   tagline: 'Useful web tools, built to stay out of your way.',
   description:
-    'NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. Home of Pegboard.',
+    'NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. Home of Pegboard and Dino Run.',
   email: 'support@nexwavesolutions.net',
   foundedYear: 2026,
 };
@@ -21,6 +21,7 @@ export const footerNav = [
     title: 'Products',
     links: [
       { label: 'Pegboard', href: '/products/pegboard' },
+      { label: 'Dino Run', href: '/products/dino-run' },
       { label: 'All products', href: '/products' },
     ],
   },

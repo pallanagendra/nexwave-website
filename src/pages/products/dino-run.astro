@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const playUrl = 'https://games.dino.pegboard.page/';
+const howTo = [
+  { title: 'Pick your dino', text: 'Choose a dino and the weather before you start.' },
+  { title: 'Tap to jump', text: 'Hop over hurdles as you run.' },
+  { title: 'Tap again to double jump', text: 'Reach the stars floating higher up.' },
+];
+const facts = [
+  { title: 'Calm, not frantic', text: 'A relaxed pace that suits younger players and anyone who wants a short break.' },
+  { title: 'Nothing collected', text: 'No sign-up, no account and no personal data. Just open it and play.' },
+  { title: 'Plays anywhere', text: 'Runs in the browser on phones, tablets and computers. Nothing to install.' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: 'Dino Run',
+  url: playUrl,
+  description: 'A calm 2D runner for kids and grown-ups. Hop hurdles and catch stars.',
+  gamePlatform: 'Web browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'NexWave Solutions', url: 'https://nexwavesolutions.net' },
+};
+---
+<BaseLayout title="Dino Run" description="Dino Run by NexWave Solutions: a calm 2D runner for kids and grown-ups. Hop hurdles, catch stars, pick your dino. Free in your browser, no sign-up.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="container-page pt-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate">
+      <ol class="m-0 flex list-none gap-2 p-0">
+        <li><a href="/products" class="text-slate">Products</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Dino Run</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="container-page flex flex-wrap items-center gap-14 pt-10 pb-20">
+    <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
+      <span class="self-start"><StatusBadge status="live" label="Free to play" /></span>
+      <h1 class="m-0 text-[40px] leading-[1.08] tracking-tight sm:text-[52px] sm:leading-[1.05]">Dino Run: a calm runner for kids and grown-ups.</h1>
+      <p class="m-0 text-[19px] leading-relaxed text-slate">Hop hurdles, catch stars and enjoy the scenery. A gentle browser game for a short break, with no ads to dodge and nothing to sign up for.</p>
+      <div><a href={playUrl} class="btn-primary">Play Dino Run</a></div>
+      <p class="m-0 text-sm text-slate">Free. No sign-up. Nothing collected.</p>
+    </div>
+    <div class="min-w-0 flex-[1_1_420px] rounded-3xl bg-mist p-7">
+      <h2 class="m-0 mb-4 font-sans text-[13px] font-semibold tracking-[0.12em] text-slate uppercase">How to play</h2>
+      <ol class="m-0 flex list-none flex-col gap-3 p-0">
+        {howTo.map((s, i) => (
+          <li class="flex items-center gap-4 rounded-2xl border border-line bg-white p-4">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+            <span class="flex flex-col"><span class="font-semibold">{s.title}</span><span class="text-sm text-slate">{s.text}</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-heading" class="bg-mist">
+    <div class="container-page flex flex-col gap-10 py-24">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <p class="eyebrow">What makes it different</p>
+        <h2 id="why-heading" class="m-0 text-[30px] leading-[1.15] sm:text-4xl">A small game built the NexWave way.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {facts.map((f) => (
+          <div class="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-7">
+            <h3 class="m-0 text-xl">{f.title}</h3>
+            <p class="m-0 text-[15px] leading-relaxed text-slate">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="pt-24"></div>
+  <CtaBand title="Ready for a run?" text="It opens in your browser in a second. Tell us what you think afterwards.">
+    <a href={playUrl} class="btn-light">Play Dino Run</a>
+    <a href="/contact?topic=feedback" class="btn-outline-light">Send feedback</a>
+  </CtaBand>
+</BaseLayout>

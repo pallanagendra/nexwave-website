@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StatusBadge from '../components/StatusBadge.astro';
+import ProductCard from '../components/ProductCard.astro';
 import ComingSoonCard from '../components/ComingSoonCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { products, comingSoon, pegboardShelves } from '../data/products';
 
-const pegboard = products.find((p) => p.slug === 'pegboard')!;
+const live = products.filter((p) => p.status === 'live');
 const heroShelves = pegboardShelves.filter((s) => s.name !== 'Everyday');
 
 const rules = [
@@ -15,7 +15,7 @@ const rules = [
   { n: '03', title: 'Fast on any device', text: 'Lightweight pages that load quickly on a phone, a laptop or a slow connection.' },
 ];
 ---
-<BaseLayout description="NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. No installs, no sign-up walls. Home of Pegboard.">
+<BaseLayout description="NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. No installs, no sign-up walls. Home of Pegboard and Dino Run.">
   <section class="container-page flex flex-wrap items-center gap-14 pt-16 pb-20 sm:pt-24">
     <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
       <p class="eyebrow">NexWave Solutions</p>
@@ -46,22 +46,12 @@ const rules = [
 
   <section aria-labelledby="products-heading" class="bg-mist">
     <div class="container-page flex flex-col gap-10 py-24">
-      <SectionHeading eyebrow="Our products" title="One tool live, more on the way." id="products-heading" />
-      <div class="flex flex-wrap gap-6">
-        <article class="flex min-w-0 flex-[2_1_480px] flex-col gap-4 rounded-[20px] border border-line bg-white p-8 sm:p-9">
-          <div class="flex items-center gap-3">
-            <h3 class="m-0 text-[28px]">{pegboard.name}</h3>
-            <StatusBadge status="live" />
-          </div>
-          <p class="m-0 text-[17px] leading-relaxed text-slate">{pegboard.summary}</p>
-          <div class="mt-1 flex flex-wrap items-center gap-5">
-            <a href={pegboard.url} class="btn-primary min-h-11 px-5 text-[15px]">Try Pegboard</a>
-            <a href={pegboard.page} class="inline-flex min-h-11 items-center text-[15px] font-semibold underline">Learn more <span aria-hidden="true">&nbsp;→</span></a>
-          </div>
-        </article>
-        <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-6">
-          {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
-        </div>
+      <SectionHeading eyebrow="Our products" title="Live now, with more on the way." id="products-heading" />
+      <div class="grid gap-6 md:grid-cols-2">
+        {live.map((p) => <ProductCard product={p} />)}
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
       </div>
     </div>
   </section>

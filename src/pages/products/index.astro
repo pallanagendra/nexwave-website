@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import ComingSoonCard from '../../components/ComingSoonCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { products, comingSoon } from '../../data/products';
@@ -13,20 +13,8 @@ import { products, comingSoon } from '../../data/products';
     </SectionHeading>
   </section>
   <section aria-label="Product list" class="container-page pb-24">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {products.map((p) => (
-        <article class="flex flex-col gap-4 rounded-[20px] border border-line bg-white p-8">
-          <div class="flex items-center justify-between gap-3">
-            <h2 class="m-0 text-2xl">{p.name}</h2>
-            <StatusBadge status={p.status} />
-          </div>
-          <p class="m-0 flex-1 text-base leading-relaxed text-slate">{p.summary}</p>
-          <div class="flex flex-wrap items-center gap-5">
-            {p.url && <a href={p.url} class="btn-primary min-h-11 px-5 text-[15px]">Visit {p.name}</a>}
-            {p.page && <a href={p.page} class="inline-flex min-h-11 items-center text-[15px] font-semibold underline">Details <span aria-hidden="true">&nbsp;→</span></a>}
-          </div>
-        </article>
-      ))}
+    <div class="grid gap-6 md:grid-cols-2">
+      {products.map((p) => <ProductCard product={p} headingLevel="h2" />)}
       {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
     </div>
   </section>

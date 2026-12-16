@@ -21,6 +21,15 @@ export const products: Product[] = [
     url: 'https://pegboard.page',
     page: '/products/pegboard',
   },
+  {
+    slug: 'dino-run',
+    name: 'Dino Run',
+    status: 'live',
+    summary:
+      'A calm 2D runner for kids and grown-ups. Hop hurdles, catch stars, pick your dino and the weather. Plays in the browser on phones and computers, with no sign-up and nothing collected.',
+    url: 'https://games.dino.pegboard.page/',
+    page: '/products/dino-run',
+  },
 ];
 
 /** Placeholder cards for tools in development. Replace with real entries when announced. */
