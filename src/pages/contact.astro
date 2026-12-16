@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+/*
+ * Contact form, powered by Web3Forms (https://web3forms.com), which emails
+ * each submission to the inbox the access key was created for.
+ * Set PUBLIC_WEB3FORMS_KEY in Cloudflare Pages > Settings > Environment variables.
+ * Without JavaScript the form still posts and Web3Forms redirects to /thanks.
+ */
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const thanksUrl = new URL('/thanks', Astro.site).href;
+const topics = [
+  { value: 'general', label: 'General question' },
+  { value: 'pegboard', label: 'Pegboard support' },
+  { value: 'feedback', label: 'Feedback or tool idea' },
+  { value: 'business', label: 'Partnership or business' },
+];
+const field = 'h-12 w-full rounded-lg border border-line-strong bg-white px-3.5 text-[15px] text-ink';
+---
+<BaseLayout title="Contact" description="Contact NexWave Solutions with questions, feedback, tool ideas or partnership requests. We reply by email, usually within two business days.">
+  <div class="container-page flex flex-wrap items-start gap-16 py-16 sm:py-24">
+    <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
+      <p class="eyebrow">Contact</p>
+      <h1 class="m-0 text-[40px] leading-[1.05] tracking-tight sm:text-[52px]">Let's talk.</h1>
+      <p class="m-0 text-lg leading-relaxed text-slate">Questions, feedback, a tool idea or a partnership. Send us a note and we will reply by email, usually within two business days.</p>
+      <div class="flex flex-col gap-1.5 border-t border-line pt-5">
+        <span class="text-[13px] font-semibold text-slate">Email</span>
+        <a href={`mailto:${site.email}`} class="text-[17px] font-semibold break-all">{site.email}</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-[13px] font-semibold text-slate">Need help with Pegboard?</span>
+        <span class="text-base leading-relaxed">Pick "Pegboard support" in the form and tell us which tool you used.</span>
+      </div>
+    </div>
+
+    <div class="min-w-0 flex-[1.3_1_460px] rounded-3xl bg-mist p-6 sm:p-10">
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-5" novalidate>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="from_name" value="nexwavesolutions.net contact form" />
+        <input type="hidden" name="subject" value="New message from nexwavesolutions.net" />
+        <input type="hidden" name="redirect" value={thanksUrl} />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="flex flex-col gap-2">
+            <label for="c-name" class="text-sm font-semibold">Name</label>
+            <input id="c-name" name="name" type="text" required autocomplete="name" maxlength="120" class={field} />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="c-email" class="text-sm font-semibold">Email</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email" maxlength="200" class={field} />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="c-topic" class="text-sm font-semibold">Topic</label>
+          <select id="c-topic" name="topic" class={field}>
+            {topics.map((t) => <option value={t.value}>{t.label}</option>)}
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="c-msg" class="text-sm font-semibold">Message</label>
+          <textarea id="c-msg" name="message" required rows="6" maxlength="5000" class="w-full resize-y rounded-lg border border-line-strong bg-white px-3.5 py-3 text-[15px] text-ink"></textarea>
+        </div>
+        <p class="m-0 text-[13px] leading-normal text-slate">We use your details only to reply. See our <a href="/privacy">Privacy Policy</a>.</p>
+        <p id="form-status" role="status" aria-live="polite" class="m-0 hidden rounded-lg px-4 py-3 text-[15px]"></p>
+        <button type="submit" class="btn-primary cursor-pointer self-start border-0 px-7 disabled:cursor-wait disabled:opacity-70">Send message</button>
+      </form>
+
+      <div id="form-success" class="hidden flex-col items-start gap-3.5 py-10" tabindex="-1">
+        <span class="flex size-12 items-center justify-center rounded-full bg-green-100" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+        </span>
+        <h2 class="m-0 text-[28px]">Thanks, your message is on its way.</h2>
+        <p class="m-0 text-base leading-relaxed text-slate">We will reply to the email address you gave us.</p>
+        <button type="button" id="form-reset" class="btn-secondary cursor-pointer bg-transparent">Send another message</button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('form-status') as HTMLParagraphElement;
+  const success = document.getElementById('form-success') as HTMLDivElement;
+  const resetBtn = document.getElementById('form-reset') as HTMLButtonElement;
+
+  // Preselect topic from ?topic=feedback etc.
+  const topic = new URLSearchParams(location.search).get('topic');
+  const select = document.getElementById('c-topic') as HTMLSelectElement | null;
+  if (topic && select && [...select.options].some((o) => o.value === topic)) select.value = topic;
+
+  const showStatus = (msg: string, ok: boolean) => {
+    statusEl.textContent = msg;
+    statusEl.className = `m-0 rounded-lg px-4 py-3 text-[15px] ${ok ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'}`;
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!data.access_key) {
+      showStatus('The form is not set up yet. Please email support@nexwavesolutions.net instead.', false);
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const topicLabel = select?.selectedOptions[0]?.textContent ?? '';
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, topic: topicLabel, subject: `[${topicLabel}] New message from nexwavesolutions.net` }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        form.reset();
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        success.classList.add('flex');
+        success.focus();
+      } else {
+        showStatus(json.message || 'Something went wrong. Please try again or email us.', false);
+      }
+    } catch {
+      showStatus('We could not reach the server. Check your connection, or email support@nexwavesolutions.net.', false);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send message';
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    success.classList.add('hidden');
+    success.classList.remove('flex');
+    form?.classList.remove('hidden');
+    statusEl.className = 'm-0 hidden';
+    (document.getElementById('c-name') as HTMLInputElement)?.focus();
+  });
+</script>

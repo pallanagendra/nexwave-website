@@ -1,0 +1,8 @@
+# Old WordPress URLs -> new routes (301 permanent)
+/services        /products   301
+/services/       /products   301
+/consulting      /about      301
+/consulting/     /about      301
+/contact/        /contact    301
+/home            /           301
+/home/           /           301

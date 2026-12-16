@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro';
+/** Used as the layout of Markdown pages (privacy.md, terms.md): values come from their frontmatter. */
+interface Props { frontmatter: { title: string; description: string; updated: string } }
+const { title, description, updated } = Astro.props.frontmatter;
+---
+<BaseLayout title={title} description={description}>
+  <article class="container-page max-w-3xl py-16 sm:py-24">
+    <p class="eyebrow">Legal</p>
+    <h1 class="mt-3 mb-2 text-[36px] leading-tight sm:text-5xl">{title}</h1>
+    <p class="m-0 text-sm text-slate">Last updated: {updated}</p>
+    <div class="prose-nw mt-8">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

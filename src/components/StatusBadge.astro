@@ -1,0 +1,10 @@
+---
+import type { ProductStatus } from '../data/products';
+interface Props { status: ProductStatus; label?: string }
+const { status, label } = Astro.props;
+---
+{status === 'live' ? (
+  <span class="badge bg-green-100 text-green-800"><span class="size-1.5 rounded-full bg-green-600" aria-hidden="true"></span>{label ?? 'Live'}</span>
+) : (
+  <span class="badge bg-line text-slate-dark">{label ?? 'Coming soon'}</span>
+)}

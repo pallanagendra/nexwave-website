@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { pegboardShelves } from '../../data/products';
+
+const toolCount = pegboardShelves.reduce((n, s) => n + s.tools.length, 0);
+const steps = [
+  { title: 'Open a tool', text: 'No sign-up, no install. The tool loads in your browser.' },
+  { title: 'Add your file or text', text: 'It is processed right there on your device.' },
+  { title: 'Copy or download the result', text: 'Save it in a common format and you are done.' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Pegboard',
+  url: 'https://pegboard.page',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (web browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'NexWave Solutions', url: 'https://nexwavesolutions.net' },
+};
+---
+<BaseLayout title="Pegboard" description={`Pegboard by NexWave Solutions: ${toolCount} free browser tools for PDFs, images, calculations, QR codes and more. No account, no ads, and your files stay on your device.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="container-page pt-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate">
+      <ol class="m-0 flex list-none gap-2 p-0">
+        <li><a href="/products" class="text-slate">Products</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Pegboard</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="container-page flex flex-wrap items-center gap-14 pt-10 pb-20">
+    <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
+      <span class="self-start"><StatusBadge status="live" label="Live at pegboard.page" /></span>
+      <h1 class="m-0 text-[40px] leading-[1.08] tracking-tight sm:text-[52px] sm:leading-[1.05]">Pegboard: small tools that do one job well.</h1>
+      <p class="m-0 text-[19px] leading-relaxed text-slate">A free collection of {toolCount} browser tools for the jobs that come up every day. Convert a file, run a number, make a code, and get back to work.</p>
+      <div><a href="https://pegboard.page" class="btn-primary">Open Pegboard</a></div>
+      <p class="m-0 text-sm text-slate">Free. No account. No ads. No cookies.</p>
+    </div>
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3 rounded-3xl bg-mist p-7" aria-hidden="true">
+      {pegboardShelves.slice(4, 7).map((s) => (
+        <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-4">
+          <span class:list={['flex size-10 shrink-0 items-center justify-center rounded-[10px] font-display text-[13px] font-bold', s.tint]}>{s.abbr}</span>
+          <span class="flex min-w-0 flex-col">
+            <span class="font-semibold">{s.name}</span>
+            <span class="truncate text-sm text-slate">{s.tools.slice(0, 3).join(' · ')}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="shelves-heading" class="bg-mist">
+    <div class="container-page flex flex-col gap-9 py-22 sm:py-24">
+      <SectionHeading eyebrow="What's inside" title={`${pegboardShelves.length} shelves, ${toolCount} tools.`} id="shelves-heading" />
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {pegboardShelves.map((s) => (
+          <div class="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6">
+            <span class:list={['flex size-10 items-center justify-center rounded-[10px] font-display text-[13px] font-bold', s.tint]} aria-hidden="true">{s.abbr}</span>
+            <h3 class="m-0 text-xl">{s.name}</h3>
+            <ul class="m-0 flex list-none flex-col gap-1.5 p-0 text-[15px] text-slate">
+              {s.tools.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-heading" class="container-page flex flex-wrap gap-14 py-24">
+    <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5">
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-heading" class="m-0 text-[30px] leading-[1.15] sm:text-4xl">Your files stay on your device.</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-slate">Pegboard's tools do their work inside your browser. The files and text you use are not uploaded to our servers.</p>
+    </div>
+    <ol class="m-0 flex min-w-0 flex-[1_1_420px] list-none flex-col gap-5 p-0">
+      {steps.map((s, i) => (
+        <li class="flex items-start gap-4 border-b border-line pb-5">
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+          <span class="flex flex-col gap-1"><span class="text-[17px] font-semibold">{s.title}</span><span class="text-[15px] leading-relaxed text-slate">{s.text}</span></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <CtaBand title="Missing a tool you need?" text="Tell us what you need, and we will consider it for a future Pegboard release.">
+    <a href="https://pegboard.page" class="btn-light">Open Pegboard</a>
+    <a href="/contact?topic=feedback" class="btn-outline-light">Suggest a tool</a>
+  </CtaBand>
+</BaseLayout>

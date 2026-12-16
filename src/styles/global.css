@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+/* NexWave design tokens: palette "Ink and wave" (see docs/design-system.md) */
+@theme {
+  --color-ink: #0b1220;
+  --color-slate: #475569;
+  --color-slate-dark: #334155;
+  --color-wave: #1d4ed8;
+  --color-wave-dark: #1e40af;
+  --color-wave-ring: #93c5fd;
+  --color-mist: #f3f5f9;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-on-ink: #cbd5e1;
+  --color-on-ink-muted: #94a3b8;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-balance;
+  }
+  h1, h2 { font-weight: 700; }
+  h3, h4 { font-weight: 600; }
+  a {
+    @apply text-wave underline-offset-4 hover:text-wave-dark;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-wave-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-semibold no-underline transition-colors;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-6;
+  }
+  .eyebrow {
+    @apply m-0 text-[13px] font-semibold tracking-[0.12em] text-wave uppercase;
+  }
+  .btn-primary {
+    @apply btn bg-wave text-white hover:bg-wave-dark hover:text-white;
+  }
+  .btn-secondary {
+    @apply btn border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-mist hover:text-ink;
+  }
+  .btn-outline-light {
+    @apply btn border-[1.5px] border-white text-white hover:bg-white hover:text-ink;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .prose-nw {
+    @apply text-[17px] leading-[1.7] text-slate-dark;
+  }
+  .prose-nw h2 { @apply mt-12 mb-4 text-2xl text-ink; }
+  .prose-nw h3 { @apply mt-8 mb-3 text-xl text-ink; }
+  .prose-nw p, .prose-nw ul, .prose-nw ol { @apply my-4; }
+  .prose-nw ul { @apply list-disc pl-6; }
+  .prose-nw ol { @apply list-decimal pl-6; }
+  .prose-nw li { @apply my-1.5; }
+  .prose-nw a { @apply underline; }
+  .prose-nw strong { @apply text-ink; }
+}
