@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexwavesolutions.net/sitemap-index.xml
+Sitemap: https://www.nexwavesolutions.net/sitemap-index.xml

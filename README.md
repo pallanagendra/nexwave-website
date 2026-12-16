@@ -1,6 +1,6 @@
 # nexwave-website
 
-Source for **nexwavesolutions.net**, the company portal of NexWave Solutions.
+Source for **www.nexwavesolutions.net**, the company portal of NexWave Solutions.
 
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), deployed as a static site on Cloudflare Pages.
 
@@ -9,7 +9,7 @@ Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.c
 | Branch | Purpose | Deploys to |
 | --- | --- | --- |
 | `dev` | Day-to-day work. Default branch. | Preview: `https://dev.<project>.pages.dev` |
-| `prod` | Live site. Protected; changes only via pull request from `dev`. | `https://nexwavesolutions.net` |
+| `prod` | Live site. Protected; changes only via pull request from `dev`. | `https://www.nexwavesolutions.net` (also `nexwave-website.pages.dev`) |
 
 ## Deploys (Cloudflare Pages)
 
@@ -17,6 +17,7 @@ Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.c
 - Production branch: `prod`. Every push to `prod` deploys to the live site.
 - Every push to `dev` deploys a preview at `https://dev.nexwave-website.pages.dev`.
 - Environment variable: `PUBLIC_WEB3FORMS_KEY` (contact form).
+- Custom domain: `www.nexwavesolutions.net`. DNS stays at Hostinger: `www` is a CNAME to `nexwave-website.pages.dev`, and the bare domain redirects to `www` from Hostinger. Email (MX records) stays on Hostinger.
 
 ## Run it locally
 

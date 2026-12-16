@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  site: 'https://nexwavesolutions.net',
+  site: 'https://www.nexwavesolutions.net',
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
