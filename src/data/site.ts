@@ -2,7 +2,7 @@
 export const site = {
   name: 'NexWave Solutions',
   shortName: 'NexWave',
-  url: 'https://nexwavesolutions.net',
+  url: 'https://www.nexwavesolutions.net',
   tagline: 'Useful web tools, built to stay out of your way.',
   description:
     'NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. Home of Pegboard and Dino Run.',
