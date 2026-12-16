@@ -1,0 +1,14 @@
+---
+/** Dark call-to-action band. Pass buttons through the default slot. */
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+---
+<section class="px-6 pb-24">
+  <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8 rounded-3xl bg-ink px-8 py-14 sm:px-12">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+      <h2 class="m-0 text-[28px] leading-tight text-white sm:text-[32px]">{title}</h2>
+      {text && <p class="m-0 text-[17px] leading-relaxed text-on-ink">{text}</p>}
+    </div>
+    <div class="flex flex-wrap gap-3"><slot /></div>
+  </div>
+</section>

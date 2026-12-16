@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const values = [
+  { title: 'Respect for data', text: 'We process on your device wherever we can and collect as little as possible.' },
+  { title: 'Focus', text: 'Each tool does one job well instead of ten jobs badly.' },
+  { title: 'Speed', text: 'Pages should load fast on any phone and any connection.' },
+  { title: 'Honesty', text: 'No dark patterns, no surprise paywalls, no fine print games.' },
+];
+const timeline = [
+  { when: 'Live', what: 'Pegboard, a free collection of more than 30 everyday browser tools, is live at pegboard.page.' },
+  { when: 'In progress', what: 'More tools are in development. We share news on the Updates page first.' },
+];
+---
+<BaseLayout title="About" description="NexWave Solutions is an independent software studio building fast, focused web tools that treat your data with respect.">
+  <section class="container-page pt-16 pb-18 sm:pt-24">
+    <SectionHeading eyebrow="About us" title="We build the small tools people reach for every day." level="h1">
+      <p class="m-0 max-w-[720px] text-[19px] leading-relaxed text-slate">NexWave Solutions is an independent software studio. We make web tools that open instantly, do one job properly, and treat your data with respect.</p>
+    </SectionHeading>
+  </section>
+
+  <section aria-labelledby="why-heading" class="container-page flex flex-wrap gap-14 pb-24">
+    <h2 id="why-heading" class="m-0 min-w-0 flex-[1_1_300px] text-[30px] leading-tight sm:text-[32px]">Why we exist</h2>
+    <div class="prose-nw flex min-w-0 flex-[2_1_520px] flex-col">
+      <p class="mt-0">Simple tasks on the web have become strangely hard. Converting a photo or a PDF often means sign-up forms, upload queues, pop-ups and the nagging question of where your file just went.</p>
+      <p class="mb-0">We think everyday tools should feel like the ones on a workshop pegboard: easy to find, ready to use, and put back when you are done. That idea became our first product, Pegboard, and it guides everything we build next.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="values-heading" class="bg-mist">
+    <div class="container-page flex flex-col gap-10 py-24">
+      <SectionHeading title="What we care about" id="values-heading" />
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <div class="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-7">
+            <h3 class="m-0 text-xl">{v.title}</h3>
+            <p class="m-0 text-[15px] leading-relaxed text-slate">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="now-heading" class="container-page flex flex-wrap items-start gap-14 py-24">
+    <h2 id="now-heading" class="m-0 min-w-0 flex-[1_1_300px] text-[30px] leading-tight sm:text-[32px]">Where we are now</h2>
+    <dl class="m-0 flex min-w-0 flex-[2_1_520px] flex-col">
+      {timeline.map((t) => (
+        <div class="flex flex-wrap gap-x-5 gap-y-1 border-b border-line py-5">
+          <dt class="w-28 shrink-0 text-sm font-semibold text-wave">{t.when}</dt>
+          <dd class="m-0 min-w-0 flex-1 text-base leading-relaxed text-slate-dark">{t.what}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <CtaBand title="Want to work with us or follow along?">
+    <a href="/contact" class="btn-light">Contact us</a>
+    <a href="/updates" class="btn-outline-light">Read updates</a>
+  </CtaBand>
+</BaseLayout>

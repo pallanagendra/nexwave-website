@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import ComingSoonCard from '../../components/ComingSoonCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { products, comingSoon } from '../../data/products';
+---
+<BaseLayout title="Products" description="Web tools from NexWave Solutions. Pegboard is live now, with more tools in development.">
+  <section class="container-page pt-16 pb-12 sm:pt-24">
+    <SectionHeading eyebrow="Products" title="Tools that do one job well." level="h1">
+      <p class="m-0 text-[19px] leading-relaxed text-slate">Every NexWave product is free to start, runs in your browser and keeps your data close.</p>
+    </SectionHeading>
+  </section>
+  <section aria-label="Product list" class="container-page pb-24">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {products.map((p) => (
+        <article class="flex flex-col gap-4 rounded-[20px] border border-line bg-white p-8">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="m-0 text-2xl">{p.name}</h2>
+            <StatusBadge status={p.status} />
+          </div>
+          <p class="m-0 flex-1 text-base leading-relaxed text-slate">{p.summary}</p>
+          <div class="flex flex-wrap items-center gap-5">
+            {p.url && <a href={p.url} class="btn-primary min-h-11 px-5 text-[15px]">Visit {p.name}</a>}
+            {p.page && <a href={p.page} class="inline-flex min-h-11 items-center text-[15px] font-semibold underline">Details <span aria-hidden="true">&nbsp;→</span></a>}
+          </div>
+        </article>
+      ))}
+      {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
+    </div>
+  </section>
+  <CtaBand title="Have a tool you wish existed?" text="Tell us the job you need done. Good ideas often become our next product.">
+    <a href="/contact" class="btn-light">Suggest a tool</a>
+  </CtaBand>
+</BaseLayout>

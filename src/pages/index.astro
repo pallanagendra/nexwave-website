@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import ComingSoonCard from '../components/ComingSoonCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { products, comingSoon, pegboardShelves } from '../data/products';
+
+const pegboard = products.find((p) => p.slug === 'pegboard')!;
+const heroShelves = pegboardShelves.filter((s) => s.name !== 'Everyday');
+
+const rules = [
+  { n: '01', title: 'Private by default', text: 'Wherever possible, your files and text are processed in your own browser and never sent to us.' },
+  { n: '02', title: 'No sign-up walls', text: 'Open a tool and use it. You should not need an account to get a quick job done.' },
+  { n: '03', title: 'Fast on any device', text: 'Lightweight pages that load quickly on a phone, a laptop or a slow connection.' },
+];
+---
+<BaseLayout description="NexWave Solutions designs and builds focused, privacy-first web tools that run in your browser. No installs, no sign-up walls. Home of Pegboard.">
+  <section class="container-page flex flex-wrap items-center gap-14 pt-16 pb-20 sm:pt-24">
+    <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
+      <p class="eyebrow">NexWave Solutions</p>
+      <h1 class="m-0 text-[40px] leading-[1.08] tracking-tight sm:text-[56px] sm:leading-[1.05]">Useful web tools, built to stay out of your way.</h1>
+      <p class="m-0 max-w-xl text-[19px] leading-relaxed text-slate">We design and build focused tools that run in your browser. No installs, no sign-up walls, no clutter. Just the job you came to do.</p>
+      <div class="mt-2 flex flex-wrap gap-3">
+        <a href="/products" class="btn-primary">Explore our products</a>
+        <a href="/contact" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+    <div class="flex min-w-0 flex-[1_1_400px] justify-center" aria-hidden="true">
+      <div class="flex w-full max-w-[480px] flex-col gap-4 rounded-3xl bg-mist p-7">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg font-bold">Pegboard</span>
+          <span class="text-[13px] text-slate">pegboard.page</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          {heroShelves.map((s) => (
+            <div class="flex flex-col items-start gap-2.5 rounded-2xl border border-line bg-white px-3 py-4">
+              <span class:list={['flex size-8 items-center justify-center rounded-lg font-display text-[13px] font-bold', s.tint]}>{s.abbr}</span>
+              <span class="text-sm font-semibold">{s.name === 'Web and developer' ? 'Developer' : s.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="products-heading" class="bg-mist">
+    <div class="container-page flex flex-col gap-10 py-24">
+      <SectionHeading eyebrow="Our products" title="One tool live, more on the way." id="products-heading" />
+      <div class="flex flex-wrap gap-6">
+        <article class="flex min-w-0 flex-[2_1_480px] flex-col gap-4 rounded-[20px] border border-line bg-white p-8 sm:p-9">
+          <div class="flex items-center gap-3">
+            <h3 class="m-0 text-[28px]">{pegboard.name}</h3>
+            <StatusBadge status="live" />
+          </div>
+          <p class="m-0 text-[17px] leading-relaxed text-slate">{pegboard.summary}</p>
+          <div class="mt-1 flex flex-wrap items-center gap-5">
+            <a href={pegboard.url} class="btn-primary min-h-11 px-5 text-[15px]">Try Pegboard</a>
+            <a href={pegboard.page} class="inline-flex min-h-11 items-center text-[15px] font-semibold underline">Learn more <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </article>
+        <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-6">
+          {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading" class="container-page flex flex-col gap-10 py-24">
+    <SectionHeading eyebrow="How we build" title="Three rules every NexWave tool follows." id="how-heading" />
+    <div class="grid gap-8 md:grid-cols-3">
+      {rules.map((r) => (
+        <div class="flex flex-col gap-3 border-t-2 border-ink pt-6">
+          <span class="font-display text-[15px] font-bold text-wave">{r.n}</span>
+          <h3 class="m-0 text-[22px]">{r.title}</h3>
+          <p class="m-0 text-base leading-relaxed text-slate">{r.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Have an idea or feedback?" text="We read every message. Tell us which tool would save you time, or what we could do better.">
+    <a href="/contact" class="btn-light">Contact us</a>
+  </CtaBand>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import { footerNav, site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-on-ink">
+  <div class="container-page flex flex-col gap-12 pt-16 pb-8">
+    <div class="flex flex-wrap justify-between gap-10">
+      <div class="flex max-w-xs flex-col gap-4">
+        <Logo variant="light" />
+        <p class="m-0 text-sm leading-relaxed">Focused web tools that respect your time and your data.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-[72px] gap-y-10 text-sm">
+        {footerNav.map((group) => (
+          <nav aria-label={group.title} class="flex flex-col gap-3">
+            <h2 class="m-0 font-sans text-xs font-semibold tracking-[0.12em] text-white uppercase">{group.title}</h2>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              {group.links.map((link) => (
+                <li><a href={link.href} class="text-on-ink no-underline hover:text-white hover:underline">{link.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between gap-3 border-t border-slate-800 pt-6 text-[13px] text-on-ink-muted">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <a href={`mailto:${site.email}`} class="text-on-ink-muted hover:text-white">{site.email}</a>
+    </div>
+  </div>
+</footer>
