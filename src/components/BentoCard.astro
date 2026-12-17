@@ -1,0 +1,36 @@
+---
+/**
+ * Bento grid card: a visual panel on top, text underneath.
+ * Adapted from 21st.dev "Bento Grid Features" (shadcnspace). The React original
+ * uses shadcn tokens (bg-muted, border-border); here they map to NexWave's
+ * Mist and Line colours. Place cards in a `grid grid-cols-12` and set spans with `class`.
+ *
+ * Slots: "visual" for the top panel, default slot for the text.
+ */
+interface Props {
+  class?: string;
+  /** Extra classes for the visual panel, e.g. alignment, height or padding. */
+  visualClass?: string;
+  /**
+   * Which part takes up spare height when cards in a row differ:
+   * "visual" (default, as in the original block) or "text", which keeps
+   * the visual panels the same height so the headings line up.
+   */
+  grow?: 'visual' | 'text';
+}
+
+const { class: className, visualClass, grow = 'visual' } = Astro.props;
+---
+<article
+  class:list={[
+    'group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(11,18,32,0.35)]',
+    className,
+  ]}
+>
+  <div class:list={['relative flex justify-center overflow-hidden bg-mist', grow === 'visual' && 'flex-1', visualClass ?? 'items-center p-8']}>
+    <slot name="visual" />
+  </div>
+  <div class:list={['flex flex-col gap-2 border-t border-line p-7 sm:p-8', grow === 'text' && 'flex-1']}>
+    <slot />
+  </div>
+</article>

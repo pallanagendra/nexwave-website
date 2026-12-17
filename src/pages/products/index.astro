@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import ComingSoonCard from '../../components/ComingSoonCard.astro';
+import ProductShowcase from '../../components/ProductShowcase.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { products, comingSoon } from '../../data/products';
 ---
 <BaseLayout title="Products" description="Web tools from NexWave Solutions. Pegboard is live now, with more tools in development.">
   <section class="container-page pt-16 pb-12 sm:pt-24">
@@ -13,10 +11,7 @@ import { products, comingSoon } from '../../data/products';
     </SectionHeading>
   </section>
   <section aria-label="Product list" class="container-page pb-24">
-    <div class="grid gap-6 md:grid-cols-2">
-      {products.map((p) => <ProductCard product={p} headingLevel="h2" />)}
-      {comingSoon.map((c) => <ComingSoonCard title={c.title} text={c.text} />)}
-    </div>
+    <ProductShowcase headingLevel="h2" />
   </section>
   <CtaBand title="Have a tool you wish existed?" text="Tell us the job you need done. Good ideas often become our next product.">
     <a href="/contact" class="btn-light">Suggest a tool</a>
