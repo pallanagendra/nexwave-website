@@ -4,10 +4,12 @@ interface Props { title: string; text?: string }
 const { title, text } = Astro.props;
 ---
 <section class="px-6 pb-24">
-  <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8 rounded-3xl bg-ink px-8 py-14 sm:px-12">
+  <div class="relative isolate mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8 overflow-hidden rounded-3xl bg-ink px-8 py-14 sm:px-12 sm:py-16">
+    <div aria-hidden="true" class="nw-grid-lines nw-grid-fade-right pointer-events-none absolute inset-0 -z-10"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-24 -z-10 size-[440px] rounded-full bg-wave/45 blur-3xl"></div>
     <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-      <h2 class="m-0 text-[28px] leading-tight text-white sm:text-[32px]">{title}</h2>
-      {text && <p class="m-0 text-[17px] leading-relaxed text-on-ink">{text}</p>}
+      <h2 class="m-0 text-[28px] leading-tight text-white sm:text-[34px]">{title}</h2>
+      {text && <p class="m-0 max-w-xl text-[17px] leading-relaxed text-on-ink">{text}</p>}
     </div>
     <div class="flex flex-wrap gap-3"><slot /></div>
   </div>

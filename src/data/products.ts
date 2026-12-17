@@ -1,4 +1,8 @@
 /** Product catalogue. Add a new product here and it appears on Home and Products. */
+import type { ImageMetadata } from 'astro';
+import pegboardShot from '../assets/products/pegboard.png';
+import dinoRunShot from '../assets/products/dino-run.png';
+
 export type ProductStatus = 'live' | 'soon';
 
 export interface Product {
@@ -9,6 +13,11 @@ export interface Product {
   url?: string;
   /** Internal detail page, if one exists. */
   page?: string;
+  /** Screenshot shown on product cards (1280x800 browser capture). */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** CSS object-position for the screenshot when the card crops it. */
+  imageFocus?: string;
 }
 
 export const products: Product[] = [
@@ -20,6 +29,9 @@ export const products: Product[] = [
       'More than 30 free tools for everyday tasks: convert PDFs and photos, run quick calculations, make QR codes and passwords, clean up text. Files are processed on your device, with no ads and no account.',
     url: 'https://pegboard.page',
     page: '/products/pegboard',
+    image: pegboardShot,
+    imageAlt: 'The Pegboard home page, headed "Small tools that do one job well", with a search box for finding a tool.',
+    imageFocus: '0% 0%',
   },
   {
     slug: 'dino-run',
@@ -29,6 +41,9 @@ export const products: Product[] = [
       'A calm 2D runner for kids and grown-ups. Hop hurdles, catch stars, pick your dino and the weather. Plays in the browser on phones and computers, with no sign-up and nothing collected.',
     url: 'https://games.dino.pegboard.page/',
     page: '/products/dino-run',
+    image: dinoRunShot,
+    imageAlt: 'Dino Run start screen: a green dinosaur on a grassy hill, with options to pick a dino and the weather.',
+    imageFocus: '25% 60%',
   },
 ];
 
