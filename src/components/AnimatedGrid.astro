@@ -1,0 +1,111 @@
+---
+/**
+ * Animated grid background.
+ * Adapted from 21st.dev "Hero Section with Animated Grid" (shadcnui-blocks hero-07),
+ * whose AnimatedGridPattern uses React + framer-motion. This port is a static SVG
+ * pattern plus a few lines of vanilla JS using the Web Animations API, so no React ships.
+ *
+ * A handful of grid cells fade in and out in Wave Blue, then jump to a new random cell.
+ * With prefers-reduced-motion the cells are drawn once and stay still.
+ */
+interface Props {
+  class?: string;
+  /** Cell size in px. */
+  size?: number;
+  /** How many cells light up at once. */
+  numSquares?: number;
+  /** Peak opacity of a lit cell (0 to 1). */
+  maxOpacity?: number;
+  /** Seconds for a cell to fade in (and again to fade out). */
+  duration?: number;
+}
+
+const { class: className = '', size = 40, numSquares = 30, maxOpacity = 0.12, duration = 3 } = Astro.props;
+const patternId = `nw-grid-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg
+  aria-hidden="true"
+  class:list={['nw-animated-grid pointer-events-none absolute inset-0 h-full w-full stroke-slate-400/30 text-wave', className]}
+  data-size={size}
+  data-num={numSquares}
+  data-max={maxOpacity}
+  data-duration={duration}
+>
+  <defs>
+    <pattern id={patternId} width={size} height={size} patternUnits="userSpaceOnUse" x="-1" y="-1">
+      <path d={`M.5 ${size}V.5H${size}`} fill="none" />
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" stroke-width="0" fill={`url(#${patternId})`} />
+  <g class="nw-grid-cells" stroke-width="0"></g>
+</svg>
+
+<script>
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initGrid(svg: SVGSVGElement) {
+    const host = svg.parentElement;
+    const cells = svg.querySelector('.nw-grid-cells');
+    if (!host || !cells) return;
+
+    const size = Number(svg.dataset.size) || 40;
+    const count = Number(svg.dataset.num) || 30;
+    const max = Number(svg.dataset.max) || 0.12;
+    const fadeMs = (Number(svg.dataset.duration) || 3) * 1000;
+
+    let cols = 1;
+    let rows = 1;
+    const measure = () => {
+      cols = Math.max(1, Math.floor(host.clientWidth / size));
+      rows = Math.max(1, Math.floor(host.clientHeight / size));
+    };
+    measure();
+    new ResizeObserver(measure).observe(host);
+
+    const place = (rect: SVGRectElement) => {
+      rect.setAttribute('x', String(Math.floor(Math.random() * cols) * size + 1));
+      rect.setAttribute('y', String(Math.floor(Math.random() * rows) * size + 1));
+    };
+
+    const running: Animation[] = [];
+    for (let i = 0; i < count; i++) {
+      const rect = document.createElementNS(SVG_NS, 'rect');
+      rect.setAttribute('width', String(size - 1));
+      rect.setAttribute('height', String(size - 1));
+      rect.setAttribute('fill', 'currentColor');
+      place(rect);
+      cells.appendChild(rect);
+
+      if (reduceMotion) {
+        rect.style.opacity = String(max * (0.35 + Math.random() * 0.65));
+        continue;
+      }
+
+      rect.style.opacity = '0';
+      const cycle = (delay: number) => {
+        const anim = rect.animate([{ opacity: 0 }, { opacity: max }, { opacity: 0 }], {
+          duration: fadeMs * 2,
+          delay,
+          easing: 'ease-in-out',
+          fill: 'both',
+        });
+        running[i] = anim;
+        anim.onfinish = () => {
+          place(rect);
+          cycle(0);
+        };
+      };
+      cycle(i * 100);
+    }
+
+    // Pause while the hero is off screen.
+    if (!reduceMotion) {
+      new IntersectionObserver(([entry]) => {
+        running.forEach((a) => (entry.isIntersecting ? a.play() : a.pause()));
+      }).observe(host);
+    }
+  }
+
+  document.querySelectorAll<SVGSVGElement>('svg.nw-animated-grid').forEach(initGrid);
+</script>

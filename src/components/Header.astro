@@ -1,33 +1,102 @@
 ---
+/**
+ * Site header: stays pinned on scroll with a frosted background.
+ * Below the md breakpoint the links move into a menu behind a toggle button.
+ * Without JavaScript the mobile links simply show under the logo.
+ */
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { mainNav } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
-<header class="border-b border-line bg-white">
-  <div class="container-page flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-    <a href="/" class="no-underline" aria-label="NexWave Solutions home">
+<header class="nw-header sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md transition-shadow data-[scrolled]:shadow-[0_6px_24px_-18px_rgba(11,18,32,0.4)]">
+  <div class="container-page flex h-[68px] items-center justify-between gap-6 sm:h-[72px]">
+    <a href="/" class="no-underline">
       <Logo />
     </a>
-    <nav aria-label="Main">
-      <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0 text-sm sm:gap-x-7 sm:text-[15px] font-medium">
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="m-0 flex list-none items-center gap-1 p-0">
         {mainNav.map((item) => (
           <li>
             <a
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'inline-block py-2.5 text-ink no-underline hover:text-wave',
-                isActive(item.href) && 'underline decoration-2 underline-offset-8',
+                'inline-flex min-h-10 items-center rounded-full px-4 text-[15px] font-medium no-underline transition-colors',
+                isActive(item.href) ? 'bg-mist text-ink' : 'text-slate-dark hover:bg-mist hover:text-ink',
               ]}
             >{item.label}</a>
           </li>
         ))}
-        <li>
-          <a href="/contact" class="btn-primary min-h-11 px-4 text-sm sm:px-5 sm:text-[15px]" aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
+        <li class="ml-3">
+          <a href="/contact" class="btn-primary min-h-11 px-5 text-[15px]" aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
         </li>
       </ul>
     </nav>
+
+    <button
+      type="button"
+      class="nw-menu-toggle size-11 items-center justify-center rounded-full border border-line bg-white text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Menu</span>
+      <Icon name="menu" class="nw-icon-open size-5" />
+      <Icon name="close" class="nw-icon-close hidden size-5" />
+    </button>
   </div>
+
+  <nav id="mobile-menu" aria-label="Main" class="nw-mobile-menu border-t border-line bg-white md:hidden">
+    <ul class="container-page m-0 flex list-none flex-col gap-1 py-4">
+      {mainNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'flex min-h-12 items-center rounded-xl px-4 text-base font-medium no-underline',
+              isActive(item.href) ? 'bg-mist text-ink' : 'text-ink hover:bg-mist',
+            ]}
+          >{item.label}</a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a href="/contact" class="btn-primary w-full" aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
+      </li>
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.nw-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.nw-menu-toggle');
+  const menu = header?.querySelector<HTMLElement>('.nw-mobile-menu');
+
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.toggleAttribute('data-open', open);
+      toggle.querySelector('.nw-icon-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.nw-icon-close')?.classList.toggle('hidden', !open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+
+  // Soft shadow once the page has scrolled.
+  if (header) {
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
